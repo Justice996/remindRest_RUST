@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <title>RemindRest</title>
+  <defs>
+    <linearGradient id="tomato" x1="78" y1="48" x2="173" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff7051"/>
+      <stop offset=".48" stop-color="#ff483c"/>
+      <stop offset="1" stop-color="#da2041"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="139" y1="4" x2="128" y2="65" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#41da92"/>
+      <stop offset="1" stop-color="#008961"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#leaf)" d="M124 57C88 55 74 34 72 15c24-1 45 7 54 26C138 14 157 6 188 7c-3 28-22 49-54 54Z"/>
+  <path fill="url(#tomato)" d="M128 56c17 0 23-5 43-5 43 0 73 36 73 86 0 64-48 110-116 110S12 201 12 137c0-50 30-86 73-86 20 0 26 5 43 5Z"/>
+  <path fill="#8e1230" fill-opacity=".19" d="M15 164c15 45 54 72 113 72s98-27 113-72c-12 50-54 83-113 83S27 214 15 164Z"/>
+  <g stroke="#fffdf0" stroke-linecap="round">
+    <path stroke-width="17" d="M186 106a72 72 0 1 1-58-30"/>
+    <path stroke-width="22" d="M108 122v52m40-52v52"/>
+  </g>
+</svg>

@@ -8,7 +8,7 @@ if errorlevel 1 (
     exit /b 1
 )
 if not defined CARGO_TARGET_DIR set "CARGO_TARGET_DIR=target"
-for %%F in ("%CARGO_TARGET_DIR%\release\world_hello.exe") do (
+for %%F in ("%CARGO_TARGET_DIR%\release\RemindRest.exe") do (
     if exist "%%~fF" echo %%~fF  [%%~zF bytes]
 )
 pause

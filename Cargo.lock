@@ -2967,6 +2967,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "remind-rest"
+version = "0.1.1"
+dependencies = [
+ "eframe",
+ "egui",
+ "epaint_default_fonts",
+ "fastrand",
+ "log",
+ "miniz_oxide",
+ "raw-window-handle",
+ "tray-icon",
+ "winapi",
+ "winreg",
+ "winresource",
+]
+
+[[package]]
 name = "renderdoc-sys"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4444,26 +4461,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "winresource"
+version = "0.1.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a2bc6d36480b829272a5bdabf08e6dca8004761c1da7e35efef800540c66221b"
+dependencies = [
+ "version_check",
+]
+
+[[package]]
 name = "wit-bindgen"
 version = "0.46.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f17a85883d4e6d00e8a97c586de764dabcc06133f7f1d55dce5cdc070ad7fe59"
-
-[[package]]
-name = "world_hello"
-version = "0.1.0"
-dependencies = [
- "eframe",
- "egui",
- "epaint_default_fonts",
- "fastrand",
- "log",
- "miniz_oxide",
- "raw-window-handle",
- "tray-icon",
- "winapi",
- "winreg",
-]
 
 [[package]]
 name = "writeable"

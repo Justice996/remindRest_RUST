@@ -1,8 +1,12 @@
 [package]
-name = "world_hello"
-version = "0.1.0"
+name = "remind-rest"
+version = "0.1.1"
 edition = "2021"
 exclude = ["src/fonts/", ".claude/"]
+
+[[bin]]
+name = "RemindRest"
+path = "src/main.rs"
 
 [dependencies]
 fastrand = "2.0"
@@ -15,6 +19,7 @@ log = { version = "0.4", features = ["release_max_level_off"] }
 [build-dependencies]
 epaint_default_fonts = "0.29"
 miniz_oxide = "0.8"
+winresource = { version = "0.1", default-features = false }
 
 [dev-dependencies]
 # 仅测试时启用原始字体，逐字节核对解压结果和字体回退顺序。

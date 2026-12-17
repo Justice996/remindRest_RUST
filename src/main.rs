@@ -13,6 +13,9 @@ use std::time::{Duration, Instant};
 use timer::{Phase, Timer};
 use wake::Wake;
 
+const APP_TITLE: &str = "RemindRest - 休息提醒助手";
+const APP_ICON: &[u8] = include_bytes!("../assets/icon-64.png");
+
 #[cfg(target_os = "windows")]
 use winreg::enums::*;
 #[cfg(target_os = "windows")]
@@ -42,6 +45,7 @@ struct RestReminderApp {
 impl RestReminderApp {
     fn new(
         cc: &eframe::CreationContext<'_>,
+        icon: egui::IconData,
     ) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> {
         fonts::setup_fonts(&cc.egui_ctx);
         let timer = Timer::default();
@@ -53,7 +57,7 @@ impl RestReminderApp {
             drops: Vec::new(),
             last_frame: Instant::now(),
             auto_start_enabled: check_auto_start(),
-            tray: tray::init(&wake)?,
+            tray: tray::init(&wake, icon)?,
             wake,
             hidden: false,
             wake_scheduled: false,
@@ -353,8 +357,10 @@ fn toggle_auto_start(_: bool) -> std::io::Result<()> {
 }
 
 fn main() -> eframe::Result<()> {
+    let icon = eframe::icon_data::from_png_bytes(APP_ICON).expect("无法读取内嵌的 RemindRest 图标");
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
+            .with_icon(icon.clone())
             .with_inner_size([400.0, 550.0])
             .with_min_inner_size([300.0, 400.0])
             .with_close_button(true)
@@ -363,8 +369,18 @@ fn main() -> eframe::Result<()> {
         ..Default::default()
     };
     eframe::run_native(
-        "番茄钟提醒",
+        APP_TITLE,
         options,
-        Box::new(|cc| Ok(Box::new(RestReminderApp::new(cc)?))),
+        Box::new(move |cc| Ok(Box::new(RestReminderApp::new(cc, icon)?))),
     )
+}
+
+#[test]
+fn window_and_tray_icon_matches_an_explorer_icon() {
+    let icon = eframe::icon_data::from_png_bytes(APP_ICON).unwrap();
+    assert_eq!((icon.width, icon.height), (64, 64));
+    assert!(icon.rgba.chunks_exact(4).any(|pixel| pixel[3] == 0));
+    assert!(icon.rgba.chunks_exact(4).any(|pixel| pixel[3] == 255));
+    let ico = include_bytes!("../assets/RemindRest.ico");
+    assert!(ico.windows(APP_ICON.len()).any(|frame| frame == APP_ICON));
 }

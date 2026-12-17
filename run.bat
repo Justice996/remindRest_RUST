@@ -1,5 +1,6 @@
 @echo off
-echo Running Rest Reminder App...
+cd /d "%~dp0"
+echo Running RemindRest...
 echo.
-cargo run
+cargo run --locked
 pause

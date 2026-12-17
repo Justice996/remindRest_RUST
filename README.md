@@ -1,4 +1,4 @@
-# 休息提醒助手 (Rest Reminder)
+# <img src="assets/icon-64.png" width="40" height="40" alt=""> RemindRest 休息提醒助手
 
 一个用 Rust 和 egui 编写的智能番茄工作法休息提醒工具，帮助你管理工作时间，提醒定时休息，保护健康。
 
@@ -16,20 +16,35 @@
 
 ### Windows 发布版
 
-直接运行 `world_hello.exe`。程序从 Windows 字体目录加载微软雅黑，其他默认字体和表情已内嵌。分发时不需要复制 `target` 目录、调试符号或 `src/fonts`。
+在[最新发布页](https://github.com/Justice996/remindRest_RUST/releases/latest)下载名称以 `-windows-x64.zip` 结尾的压缩包，解压后运行 `RemindRest.exe`。程序从 Windows 字体目录加载微软雅黑，应用图标、其他默认字体和表情均已内嵌。
+
+从 v0.1.0 升级时，请先从托盘菜单退出旧版。如果原来启用了“开机自启”，请把新版放在固定目录，在设置中取消并重新勾选一次，让 Windows 记录新的程序路径。
 
 ### 从源码构建
 
-在 Windows 上安装稳定版 Rust（MSVC 工具链）和带有 C++ 桌面开发组件的 Visual Studio Build Tools。已在 Windows x64 和 Rust 1.91.1 上验证。
+在 Windows 上安装稳定版 Rust（MSVC 工具链）和 Visual Studio Build Tools，选择 C++ 桌面开发组件及 Windows SDK。构建时会用到 SDK 中的资源编译器 `rc.exe`。
 
 解压源码包，在包含 `Cargo.toml` 和 `build.rs` 的目录打开 PowerShell，执行以下命令。
 
 ```powershell
 cargo build --release --locked
-.\target\release\world_hello.exe
+.\target\release\RemindRest.exe
 ```
 
 双击 `build.bat` 也可以构建发布版。开发时使用 `cargo run --locked`。
+
+### 自动发布 Windows 版本
+
+在准备发布的提交上创建并推送一个新的正式版本标签。假设下个版本是 `v0.1.2`，执行以下命令。
+
+```powershell
+git tag v0.1.2
+git push origin v0.1.2
+```
+
+[Windows release 工作流](https://github.com/Justice996/remindRest_RUST/actions/workflows/release.yml) 会运行测试、编译 Windows x64 版本、检查 EXE 的版本信息，并将 ZIP 和 SHA-256 校验值发布到 GitHub Releases。压缩包内含程序和字体许可文件。发布时使用标签里的版本号，本地直接构建默认使用 `Cargo.toml` 里的版本号。
+
+普通分支推送不会触发发布。若只想验证构建，在工作流页面点击 **Run workflow**，完成后从该次运行的 **Artifacts** 下载 `windows-x64`。本地也可在编译后用 PowerShell 7 执行 `./scripts/package.ps1`，产物位于 `dist/`。
 
 ## 📖 使用指南
 
@@ -68,6 +83,7 @@ cargo build --release --locked
 ## 🛠️ 构建与实现
 
 - 用 Rust 2021、eframe / egui 0.29 和 tray-icon 0.19 实现。
+- `assets/RemindRest.svg` 是图标源文件。Windows 文件图标来自多尺寸的 `assets/RemindRest.ico`，窗口和托盘共用 `assets/icon-64.png`。更新图标时请同步导出这两份文件。
 - 发布构建用 `opt-level = "z"`、LTO、单代码生成单元和符号剥离缩小 EXE。链接时间会增加。发布版遇到 panic 时直接终止，开发版保留正常调试行为。
 - `build.rs` 通过 miniz_oxide 无损压缩 egui 的四套字体。启动时在内存中还原，测试会比对原始字节、缩放参数和回退顺序。升级 egui 后请重新跑测试。
 - `src/timer.rs` 用单调时钟计算剩余时长，前台专注按秒刷新，暂停时停止定时刷新。仅在可见的休息界面播放表情动画。
@@ -96,10 +112,12 @@ cargo fmt --all -- --check
 cargo test --locked
 cargo clippy --locked --all-targets -- -D warnings
 cargo build --release --locked
-(Get-Item .\target\release\world_hello.exe).Length
+(Get-Item .\target\release\RemindRest.exe).Length
 ```
 
 ### Windows 手动回归
+
+确认资源管理器中的 `RemindRest.exe`、应用窗口、任务栏和系统托盘均显示带暂停符号的番茄图标。
 
 1. 将专注和休息设为 1 分钟。开始后暂停，等待几秒再继续，核对剩余时间。
 2. 隐藏到托盘，确认到点后恢复全屏、中文数字和表情显示正常。
