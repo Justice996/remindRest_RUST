@@ -2,26 +2,32 @@
 name = "world_hello"
 version = "0.1.0"
 edition = "2021"
-
-[[bin]]
-name = "world_hello"
-path = "src/main.rs"
+exclude = ["src/fonts/", ".claude/"]
 
 [dependencies]
 fastrand = "2.0"
-serde = { version = "1.0", features = ["derive"] }
-chrono = "0.4" 
-
-# 【重要】必须升级到 0.29 以确保 ViewportCommand 兼容性
-egui = "0.29"
-eframe = "0.29"
-
-# 【关键】必须是 0.19+，否则 tray_icon::TrayIconEvent 代码会报错
+eframe = { version = "0.29", default-features = false, features = ["glow", "accesskit", "wayland", "x11"] }
 tray-icon = "0.19"
+miniz_oxide = "0.8"
+# 发布版没有日志输出器，编译时移除依赖中的日志调用。
+log = { version = "0.4", features = ["release_max_level_off"] }
+
+[build-dependencies]
+epaint_default_fonts = "0.29"
+miniz_oxide = "0.8"
+
+[dev-dependencies]
+# 仅测试时启用原始字体，逐字节核对解压结果和字体回退顺序。
+egui = { version = "0.29", features = ["default_fonts"] }
 
 [target.'cfg(target_os = "windows")'.dependencies]
 winreg = "0.52"
-# 确保包含了 wincon 和 consoleapi
-winapi = { version = "0.3", features = ["winuser", "wincon", "winreg", "consoleapi", "winnt"] }
-
+winapi = { version = "0.3", features = ["winuser"] }
 raw-window-handle = "0.6"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
